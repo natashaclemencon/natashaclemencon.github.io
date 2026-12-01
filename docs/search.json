@@ -1,0 +1,72 @@
+[
+  {
+    "objectID": "posts/2026-11-04-test/index.html",
+    "href": "posts/2026-11-04-test/index.html",
+    "title": "First blog post",
+    "section": "",
+    "text": "Here is where your blog post content begins."
+  },
+  {
+    "objectID": "posts/2026-11-04-test/index.html#method-2-to-add-footnote",
+    "href": "posts/2026-11-04-test/index.html#method-2-to-add-footnote",
+    "title": "First blog post",
+    "section": "Method 2 to add footnote",
+    "text": "Method 2 to add footnote\nI am going to insert and inline footnote here2.\nThis was explored in previous work (Csik 2021)."
+  },
+  {
+    "objectID": "posts/2026-11-04-test/index.html#footnotes",
+    "href": "posts/2026-11-04-test/index.html#footnotes",
+    "title": "First blog post",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nHere is the associated footnote text.↩︎\nHere is my inline footnote↩︎"
+  },
+  {
+    "objectID": "posts/marine-aquaculture-blog-post/index.html",
+    "href": "posts/marine-aquaculture-blog-post/index.html",
+    "title": "Determining Aquaculture Suitability Within Exclusive Economic Zones",
+    "section": "",
+    "text": "Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture1. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects2. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county in particular, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly prevalence of aquaculture, it is important to get an understanding"
+  },
+  {
+    "objectID": "posts/marine-aquaculture-blog-post/index.html#importance-of-aquaculture",
+    "href": "posts/marine-aquaculture-blog-post/index.html#importance-of-aquaculture",
+    "title": "Determining Aquaculture Suitability Within Exclusive Economic Zones",
+    "section": "",
+    "text": "Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture1. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects2. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county in particular, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly prevalence of aquaculture, it is important to get an understanding"
+  },
+  {
+    "objectID": "posts/marine-aquaculture-blog-post/index.html#research-question",
+    "href": "posts/marine-aquaculture-blog-post/index.html#research-question",
+    "title": "Determining Aquaculture Suitability Within Exclusive Economic Zones",
+    "section": "Research Question:",
+    "text": "Research Question:\nThe aim of this project was to assess the viability of aquaculture for certain marine species in west coast economic exclusion zones (EEZ’s) by producing maps visualizing the areas where these species can thrive. This project includes maps of the viable EEZ’s for the species that is most commonly cultivated for aquaculture. According to Science Direct, the most prominent marine aquaculture groups in California are grouped into finfish, shellfish, and macroalgae. Shellfish is the most populous and economically beneficial, however comes with more environmental concerns than macroalgae. Macroalgae on the other hand are considered to be more ecologically beneficial, and are favored more amoung focus groups of marine aquaculture stakeholders3."
+  },
+  {
+    "objectID": "posts/marine-aquaculture-blog-post/index.html#analysis",
+    "href": "posts/marine-aquaculture-blog-post/index.html#analysis",
+    "title": "Determining Aquaculture Suitability Within Exclusive Economic Zones",
+    "section": "Analysis",
+    "text": "Analysis\nTo create maps of the quality of environmental conditions within each California EEZ for macroalgae and shellfish, I relied on NOAA’s 5km Daily Global Satellite Sea Surface Temperature Anomaly data on annual sea surface temperature averages, the General Bathymetric Chart of the Oceans’ ocean depth data, and marineregions.org maritime boundaries.\nI did some basic data wrangling to begin my analysis; I imported the data, reprojected the CRS’s, stacked the temperature and depth rasters into one object, and cropped it to my area of interest.\n\n\nCode\n# Read in libraries\nlibrary(terra) # raster handling\nlibrary(tidyverse)\nlibrary(sf)\nlibrary(tmap) # map making\nlibrary(kableExtra) # table formatting\nlibrary(spData) # spatial data\nlibrary(spDataLarge) # spatial data\nlibrary(geodata) # spatial data\n\n# read in raster and shapefile data\ntemp2008 &lt;- rast(\"data 4/average_annual_sst_2008.tif\")\ntemp2009 &lt;- rast(\"data 4/average_annual_sst_2009.tif\")\ntemp2010 &lt;- rast(\"data 4/average_annual_sst_2010.tif\")\ntemp2011 &lt;- rast(\"data 4/average_annual_sst_2011.tif\")\ntemp2012 &lt;- rast(\"data 4/average_annual_sst_2012.tif\")\noceandepth &lt;- rast(\"data 4/depth.tif\")\neezboundaries &lt;- st_read(\"data 4/wc_regions_clean.shp\")\n# test CRS's of each object to make sure they match\nprint(st_crs(temp2008))\nprint(st_crs(temp2009))\nprint(st_crs(temp2010)) \nprint(st_crs(temp2011))\nprint(st_crs(temp2012))\n\nprint(st_crs(oceandepth)) \nprint(st_crs(eezboundaries))\n\n# Create new raster for all 5 years\nSST &lt;- c(temp2008,temp2009, temp2010, temp2011, temp2012)\n# Make sure they stacked \nplot(SST)\n\n\nCode\n# Reproject depth and EEZ CRS's to make sure they match SST \noceandepth &lt;- project (oceandepth, SST)\neezboundaries &lt;- st_transform(eezboundaries, crs(SST))\n\n# Find the mean SST across all 5 years\nfiveyearmean &lt;- mean(SST, na.rm = TRUE)\n\n# Switch the temperature to Celsius \nfiveyearmeancelsius &lt;- fiveyearmean - 273.15\n\n# Change resolution, extent, and CRS of depth to match fiveyearmeancelsius\ncroppeddepth &lt;-crop(oceandepth, fiveyearmeancelsius)\n# Don't technically actually need to change resolution because project changed it already.\n# croppedresdepth &lt;- resample(croppeddepth, fiveyearmeancelsius, method=\"bilinear\")\ncrs(croppeddepth) &lt;- crs(fiveyearmeancelsius)\n\n# Make sure CRS's match so you can stack the two rasters.\nif(crs(croppeddepth) == crs(fiveyearmeancelsius)){\n  print(\"CRS's match\")\n}else{(warning(\"CRS's do not match\"))\n}\n\n# Stack the two rasters\ntempdepth &lt;- c(fiveyearmeancelsius, croppeddepth)\n\n\nIn order to look at the EEZ’s with the most ideal conditions for the species of interest, I first created a function that took parameters of certain environmental conditions of different sea species, including minimum depth, maxiumum depth, minimum temperature, maximum temperature, and species name. This function subsequently uses this data to plot maps of the ideal EEZ’s.\n\n# Create function \n\nsuitable &lt;- function(minsst, maxsst, mindepth, maxdepth, species_name)\n{\n# Create a matrix for the growth levels\nrcldepth &lt;- matrix(c(\n   -Inf, maxdepth, 0, \n   maxdepth,   mindepth,  1,\n   mindepth,  Inf,  0\n), ncol = 3, byrow = TRUE)\n\n# Matrix for temperature\nrcltemp &lt;- matrix(c(\n   -Inf,   minsst,  0,\n   minsst,  maxsst,  1,\n  maxsst,  Inf,  0\n), ncol = 3, byrow = TRUE)\n\n# Create rasters for suitable temp and suitable depth.\nsuitabledepth &lt;- (classify(croppeddepth, rcl = rcldepth))\nsuitabletemp &lt;- (classify(fiveyearmeancelsius, rcl = rcltemp))\n\n# Create a vector of suitable depth and suitable temp. \nsuitablezones &lt;- c(suitabledepth, suitabletemp)\n\n# Find suitable areas for a species with lapp()\nsuitableareas &lt;- lapp(suitablezones, fun = function(s, d) s*d)\n\n# Make suitableareas a raster\neezraster &lt;- rasterize(eezboundaries, suitableareas, field=\"rgn_id\")\n\n# Use cellSize function to find the total area within each EEZ zone.\nsuitableareascellsize &lt;- cellSize(suitableareas, unit=\"km\", mask=TRUE)\n\n# Mask eez to remove NAs and unsuitable zones. \neezmasked &lt;- mask(suitableareascellsize, suitableareas, maskvalue=0)\n\n# Find the suitable zones in each region.\nzone &lt;- zonal(eezmasked, eezraster, fun = \"sum\", na.rm=TRUE)\n\n# To make the map, first join the suitable regions by zone with the economic zone boundaries.\nmap &lt;- left_join(eezboundaries, zone, by=\"rgn_id\")\n\n# Plot it!\nplot &lt;- tm_shape(map)+\ntm_basemap(\"OpenStreetMap\") +\n    tm_polygons(\n        fill='area'\n    )+\ntm_title(paste(\"Suitable\", species_name, \"Habitats\"))+\ntm_text(text='rgn', size = 0.35)+\ntm_scalebar()+\ntm_add_legend(type=\"polygons\"\n)\n\nreturn(plot)\n}\n\nAfter creating this function, I found information on the ideal temperature and depth conditions for each species by searching on sealifebase.ca. Due to the prevalence of shellfish aquaculture in California, and the interest in macroalgae farming, I chose those two species for my analysis."
+  },
+  {
+    "objectID": "posts/marine-aquaculture-blog-post/index.html#footnotes",
+    "href": "posts/marine-aquaculture-blog-post/index.html#footnotes",
+    "title": "Determining Aquaculture Suitability Within Exclusive Economic Zones",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nCaitlin R. Fong, Claire M. Gonzales, Mae Rennick, Heather J. Lahr, Luke D. Gardner, Benjamin S. Halpern, Halley E. Froehlich, Conflict and alignment on aquaculture among Californian communities, Aquaculture, Volume 580, Part 1, 2024, 740230, ISSN 0044-8486, https://doi.org/10.1016/j.aquaculture.2023.740230.↩︎\nThe White House. (2025, April 17). Restoring American seafood competitiveness (Executive Order 14276). https://www.whitehouse.gov/presidential-actions/2025/04/restoring-american-seafood-competitiveness/↩︎\nCaitlin R. Fong, Claire M. Gonzales, Mae Rennick, Heather J. Lahr, Luke D. Gardner, Benjamin S. Halpern, Halley E. Froehlich, Conflict and alignment on aquaculture among Californian communities, Aquaculture, Volume 580, Part 1, 2024, 740230, ISSN 0044-8486, https://doi.org/10.1016/j.aquaculture.2023.740230.↩︎"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Natasha Clemencon",
+    "section": "",
+    "text": "I am a current Environmental Data Science Master student at UCSB’s BREN school of Environmental Science and Management. I have an additional Masters Degree in Political Science from San Diego State University, where I conducted research on forest carbon markets in Brazil."
+  },
+  {
+    "objectID": "posts.html",
+    "href": "posts.html",
+    "title": "My Blog",
+    "section": "",
+    "text": "Determining Aquaculture Suitability Within Exclusive Economic Zones\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA final project for EDS 223: Geospatial Analysis and Remote Sensing\n\n\n\n\n\nNov 24, 2026\n\n\nNatasha Clemencon\n\n\n\n\n\n\n\n\n\n\n\n\nFirst blog post\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listing page\n\n\n\n\n\nNov 4, 2026\n\n\nNatasha Clemencon\n\n\n\n\n\nNo matching items"
+  }
+]

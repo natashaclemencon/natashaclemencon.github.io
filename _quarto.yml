@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "Natasha Clemencon"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - about.qmd
+      - posts.qmd
+      - href: resources.qmd
+        text: Resources
+
+format:
+  html:
+    theme: styles.scss
+    mainfont: Libre Caslon
+    toc: true
+    page-layout: full
+
+execute:
+  freeze: true
+

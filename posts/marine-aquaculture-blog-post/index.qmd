@@ -1,0 +1,172 @@
+---
+title: "Determining Aquaculture Suitability Within Exclusive Economic Zones"
+description: "A final project for EDS 223: Geospatial Analysis and Remote Sensing"
+date: 11-24-2026
+categories: [Quarto, R, MEDS, Geospatial]
+bibliography: references.bib
+citation: 
+    url: https://natashaclemencon.github.io/posts/marine-aquaculture-blog-post/
+draft: false
+---
+
+
+
+## Importance of Aquaculture
+Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture[^1]. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects[^2]. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county in particular, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly prevalence of aquaculture, it is important to get an understanding 
+
+## Research Question:
+The aim of this project was to assess the viability of aquaculture for certain marine species in west coast economic exclusion zones (EEZ’s) by producing maps visualizing the areas where these species can thrive. This project includes maps of the viable EEZ’s for the species that is most commonly cultivated for aquaculture. 
+According to Science Direct, the most prominent marine aquaculture groups in California are grouped into finfish, shellfish, and macroalgae. Shellfish is the most populous and economically beneficial, however comes with more environmental concerns than macroalgae. Macroalgae on the other hand are considered to be more ecologically beneficial, and are favored more amoung focus groups of marine aquaculture stakeholders[^1].
+
+## Analysis 
+To create maps of the quality of environmental conditions within each California EEZ for macroalgae and shellfish, I relied on NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomaly data on annual sea surface temperature averages, the General Bathymetric Chart of the Oceans' ocean depth data, and marineregions.org maritime boundaries. 
+
+I did some basic data wrangling to begin my analysis; I imported the data, reprojected the CRS's, stacked the temperature and depth rasters into one object, and cropped it to my area of interest. 
+```{r}
+#| code-fold: true
+#| output: false
+# Read in libraries
+library(terra) # raster handling
+library(tidyverse)
+library(sf)
+library(tmap) # map making
+library(kableExtra) # table formatting
+library(spData) # spatial data
+library(spDataLarge) # spatial data
+library(geodata) # spatial data
+
+# read in raster and shapefile data
+temp2008 <- rast("data 4/average_annual_sst_2008.tif")
+temp2009 <- rast("data 4/average_annual_sst_2009.tif")
+temp2010 <- rast("data 4/average_annual_sst_2010.tif")
+temp2011 <- rast("data 4/average_annual_sst_2011.tif")
+temp2012 <- rast("data 4/average_annual_sst_2012.tif")
+oceandepth <- rast("data 4/depth.tif")
+eezboundaries <- st_read("data 4/wc_regions_clean.shp")
+# test CRS's of each object to make sure they match
+print(st_crs(temp2008))
+print(st_crs(temp2009))
+print(st_crs(temp2010)) 
+print(st_crs(temp2011))
+print(st_crs(temp2012))
+
+print(st_crs(oceandepth)) 
+print(st_crs(eezboundaries))
+
+# Create new raster for all 5 years
+SST <- c(temp2008,temp2009, temp2010, temp2011, temp2012)
+# Make sure they stacked 
+plot(SST)
+
+# Reproject depth and EEZ CRS's to make sure they match SST 
+oceandepth <- project (oceandepth, SST)
+eezboundaries <- st_transform(eezboundaries, crs(SST))
+
+# Find the mean SST across all 5 years
+fiveyearmean <- mean(SST, na.rm = TRUE)
+
+# Switch the temperature to Celsius 
+fiveyearmeancelsius <- fiveyearmean - 273.15
+
+# Change resolution, extent, and CRS of depth to match fiveyearmeancelsius
+croppeddepth <-crop(oceandepth, fiveyearmeancelsius)
+# Don't technically actually need to change resolution because project changed it already.
+# croppedresdepth <- resample(croppeddepth, fiveyearmeancelsius, method="bilinear")
+crs(croppeddepth) <- crs(fiveyearmeancelsius)
+
+# Make sure CRS's match so you can stack the two rasters.
+if(crs(croppeddepth) == crs(fiveyearmeancelsius)){
+  print("CRS's match")
+}else{(warning("CRS's do not match"))
+}
+
+# Stack the two rasters
+tempdepth <- c(fiveyearmeancelsius, croppeddepth)
+
+```
+
+In order to look at the EEZ's with the most ideal conditions for the species of interest, I first created a function that took parameters of certain environmental conditions of different sea species, including minimum depth, maxiumum depth, minimum temperature, maximum temperature, and species name. This function subsequently uses this data to plot maps of the ideal EEZ's.
+
+```{r}
+
+# Create function 
+
+suitable <- function(minsst, maxsst, mindepth, maxdepth, species_name)
+{
+# Create a matrix for the growth levels
+rcldepth <- matrix(c(
+   -Inf, maxdepth, 0, 
+   maxdepth,   mindepth,  1,
+   mindepth,  Inf,  0
+), ncol = 3, byrow = TRUE)
+
+# Matrix for temperature
+rcltemp <- matrix(c(
+   -Inf,   minsst,  0,
+   minsst,  maxsst,  1,
+  maxsst,  Inf,  0
+), ncol = 3, byrow = TRUE)
+
+# Create rasters for suitable temp and suitable depth.
+suitabledepth <- (classify(croppeddepth, rcl = rcldepth))
+suitabletemp <- (classify(fiveyearmeancelsius, rcl = rcltemp))
+
+# Create a vector of suitable depth and suitable temp. 
+suitablezones <- c(suitabledepth, suitabletemp)
+
+# Find suitable areas for a species with lapp()
+suitableareas <- lapp(suitablezones, fun = function(s, d) s*d)
+
+# Make suitableareas a raster
+eezraster <- rasterize(eezboundaries, suitableareas, field="rgn_id")
+
+# Use cellSize function to find the total area within each EEZ zone.
+suitableareascellsize <- cellSize(suitableareas, unit="km", mask=TRUE)
+
+# Mask eez to remove NAs and unsuitable zones. 
+eezmasked <- mask(suitableareascellsize, suitableareas, maskvalue=0)
+
+# Find the suitable zones in each region.
+zone <- zonal(eezmasked, eezraster, fun = "sum", na.rm=TRUE)
+
+# To make the map, first join the suitable regions by zone with the economic zone boundaries.
+map <- left_join(eezboundaries, zone, by="rgn_id")
+
+# Plot it!
+plot <- tm_shape(map)+
+tm_basemap("OpenStreetMap") +
+    tm_polygons(
+        fill='area'
+    )+
+tm_title(paste("Suitable", species_name, "Habitats"))+
+tm_text(text='rgn', size = 0.35)+
+tm_scalebar()+
+tm_add_legend(type="polygons"
+)
+
+return(plot)
+}
+
+```
+
+After creating this function, I found information on the ideal temperature and depth conditions for each species by searching on sealifebase.ca. 
+Due to the prevalence of shellfish aquaculture in California, and the interest in macroalgae farming, I chose those two species for my analysis. 
+
+# EEZ suitability of giant kelp. 
+```{r}
+suitable(0, 20, -5, -30, "Giant Kelp")
+```
+This visualization shows that the Washington coast has the most area of suitable habitat for giant kelp. 
+
+```{r}
+# Use function for oysters.
+suitable(11, 30, 0, -70, 'oysters')
+```
+From this visualization, we can tell that the central California coast has the most area of suitable habitat for oysters. 
+
+
+[^1]: Caitlin R. Fong, Claire M. Gonzales, Mae Rennick, Heather J. Lahr, Luke D. Gardner, Benjamin S. Halpern, Halley E. Froehlich, Conflict and alignment on aquaculture among Californian communities, Aquaculture, Volume 580, Part 1, 2024, 740230, ISSN 0044-8486,
+https://doi.org/10.1016/j.aquaculture.2023.740230.
+
+[^2]: The White House. (2025, April 17). Restoring American seafood competitiveness (Executive Order 14276). https://www.whitehouse.gov/presidential-actions/2025/04/restoring-american-seafood-competitiveness/ 
+

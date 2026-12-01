@@ -1,0 +1,8 @@
+---
+title: "Blog Posts"
+listing: 
+    contents: posts # must match your folder name for your blog posts
+    type: default
+    sort: "date desc" # newer posts first
+    categories: true # enables category filtering
+---
