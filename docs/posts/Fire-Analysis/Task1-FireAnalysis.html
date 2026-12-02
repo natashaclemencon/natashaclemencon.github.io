@@ -196,10 +196,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#purpose" id="toc-purpose" class="nav-link active" data-scroll-target="#purpose">Purpose</a></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the Data</a></li>
   <li><a href="#true-and-false-color-visualizations" id="toc-true-and-false-color-visualizations" class="nav-link" data-scroll-target="#true-and-false-color-visualizations">True and False Color Visualizations</a></li>
-  <li><a href="#false-color-visualization-of-combined-landsat-and-fire-data" id="toc-false-color-visualization-of-combined-landsat-and-fire-data" class="nav-link" data-scroll-target="#false-color-visualization-of-combined-landsat-and-fire-data">False Color Visualization of Combined Landsat and Fire Data</a></li>
-  <li><a href="#but-what-exactly-burned-in-these-burn-areas" id="toc-but-what-exactly-burned-in-these-burn-areas" class="nav-link" data-scroll-target="#but-what-exactly-burned-in-these-burn-areas">But what exactly burned in these burn areas?</a></li>
+  <li><a href="#what-land-cover-types-burned-in-the-eaton-fire" id="toc-what-land-cover-types-burned-in-the-eaton-fire" class="nav-link" data-scroll-target="#what-land-cover-types-burned-in-the-eaton-fire">What land cover types burned in the Eaton Fire?</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  <li><a href="#data-references" id="toc-data-references" class="nav-link" data-scroll-target="#data-references">Data References</a></li>
   </ul>
 </nav>
     </div>
@@ -211,14 +209,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>by Natasha Clemencon-Charles</p>
-<section id="purpose" class="level3">
-<h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
-<p>The purpose of this project is to visualize fire scars after the Eaton and Palisades fires in Los Angeles in 2025 using false color imagery. It also provides a map of land cover classifications before the Eaton fire in order to see what was burned.</p>
-<p>The Eaton and Palisades fires were both amoung the top fire most destructive fires in California history <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Fires like these become more likely with the intensification of climate change, so it is important to collect data on them to help predict and understand future fire patterns.</p>
+<section id="purpose" class="level2">
+<h2 class="anchored" data-anchor-id="purpose">Purpose</h2>
+<p>This project visualizes fire scars after the Eaton and Palisades fires in Los Angeles in 2025 using both true and false color imagery. It also provides a map of land cover classifications before the Eaton fire in order to see what was burned.</p>
+<p>The Eaton and Palisades fires were both amoung the top five most destructive fires in California history <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Fires like these become more likely with the intensification of climate change, so it is important to collect data on them to help predict and understand future fire patterns.</p>
 </section>
-<section id="about-the-data" class="level3">
-<h3 class="anchored" data-anchor-id="about-the-data">About the Data</h3>
-<p>The first section of this project uses Landsat 8 data from the Microsoft Planetary Computer data catalog, as well as two two Cal Fire datasets showing fire perimeters of the Palisades and Eaton fires, accessed from the LA County GIS Hub. The second section of this project uses the LA County GIS Eaton fire perimeter data, Annual Land Cover maps from Sentinel-2 data, US Census Bureau’s TIGER shapefile of the California boundary, and a CSV of land cover class made from the MPC’s class map.</p>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the Data</h2>
+<p>The first section of this project uses Landsat 8 data from the Microsoft Planetary Computer data catalog, as well as two Cal Fire datasets showing fire perimeters of the Palisades and Eaton fires, accessed from the LA County GIS Hub.</p>
+<p>The second section of this project uses the LA County GIS Eaton fire perimeter data, Annual Land Cover maps from Sentinel-2 data, US Census Bureau’s TIGER shapefile of the California boundary, and a CSV of land cover class made from the MPC’s class map.</p>
 </section>
 <section id="true-and-false-color-visualizations" class="level2">
 <h2 class="anchored" data-anchor-id="true-and-false-color-visualizations">True and False Color Visualizations</h2>
@@ -265,9 +264,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The true color imagery above visualizes the burn scars, but the lack of contrast between the different colors makes it a little hard to see them. A false color imagery can make the burn areas stand out better by matching bands to different color channels. Assigning infrared bands to visible color channels can help certain types of land cover stand out much more starkly.</p>
-</section>
-<section id="false-color-visualization-of-combined-landsat-and-fire-data" class="level2">
-<h2 class="anchored" data-anchor-id="false-color-visualization-of-combined-landsat-and-fire-data">False Color Visualization of Combined Landsat and Fire Data</h2>
 <div id="56ec6d12-7288-4278-a9e4-d40347bcdf46" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a false color image with SWIR, NIR, and red bands to more easily see the burn scars.</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>landsatnona[[<span class="st">"swir22"</span>, <span class="st">"nir08"</span>, <span class="st">"red"</span>]].to_dataarray().plot.imshow(rgb<span class="op">=</span><span class="st">"variable"</span>, robust<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -304,10 +300,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="but-what-exactly-burned-in-these-burn-areas" class="level2">
-<h2 class="anchored" data-anchor-id="but-what-exactly-burned-in-these-burn-areas">But what exactly burned in these burn areas?</h2>
+<section id="what-land-cover-types-burned-in-the-eaton-fire" class="level2">
+<h2 class="anchored" data-anchor-id="what-land-cover-types-burned-in-the-eaton-fire">What land cover types burned in the Eaton Fire?</h2>
 <p>The false color imagery clearly depicts where in LA the fires were, but we can also find out exactly what the land cover was that was burned by looking at pre-fire land cover data. For this portion of the analysis, we will look exclusively at the Eaton fire. In order to do this, we have to first extract Sentinel-2 data from the Microsoft Planetary data catalog by providing a bounding box for the Eaton fire area.</p>
-<p>To select the area of interest from the Microsoft Planetary Catalog (MPC), I input the bounding box of the Eaton fire into my search and searched for results from 2023. I also read in the corresponding class codes csv.</p>
+<p>To select the area of interest from the Microsoft Planetary Catalog (MPC), I input the bounding box of the Eaton fire into my search and filtered for results from 2023. I also read in the corresponding class codes csv.</p>
 <div id="9b4e67aa" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -318,7 +314,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>eaton_bbox</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="2a3b7478" class="cell" data-execution_count="32">
+<div id="2a3b7478" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Open MPC data catalog</span></span>
@@ -337,87 +333,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Returned </span><span class="sc">{</span><span class="bu">len</span>(items)<span class="sc">}</span><span class="ss"> Items"</span>)</span>
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>items</span>
 <span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> pd.read_csv(os.path.join(<span class="st">'data'</span>, <span class="st">'io-lulc-9-class-labels.csv'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> pd.read_csv(os.path.join(<span class="st">'data'</span>, <span class="st">'io-lulc-9-class-labels.csv'</span>))</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Access raster data from item</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> rioxr.open_rasterio(item.assets[<span class="st">'data'</span>].href)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>lulc</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove length 1 dimension (band) and its coordinate</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> lulc.squeeze(<span class="st">'band'</span>, drop<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sizes of dimensions:"</span>, <span class="bu">dict</span>(lulc.sizes))</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Data type:"</span>, lulc.dtype)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CRS:"</span>, lulc.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="3854de68" class="cell" data-execution_count="33">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> items:</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(item.<span class="bu">id</span>, item.properties[<span class="st">'start_datetime'</span>], item.properties[<span class="st">'end_datetime'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>11S-2023 2023-01-01T00:00:00.000000Z 2024-01-01T00:00:00.000000Z
-11S-2022 2022-01-01T00:00:00.000000Z 2023-01-01T00:00:00.000000Z</code></pre>
-</div>
-</div>
-<p>Explore the raster and remove excess band.</p>
-<div id="5658ac66" class="cell" data-execution_count="34">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Access raster data from item</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> rioxr.open_rasterio(item.assets[<span class="st">'data'</span>].href)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>lulc</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove length 1 dimension (band) and its coordinate</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>lulc <span class="op">=</span> lulc.squeeze(<span class="st">'band'</span>, drop<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Sizes of dimensions:"</span>, <span class="bu">dict</span>(lulc.sizes))</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Data type:"</span>, lulc.dtype)</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CRS:"</span>, lulc.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Sizes of dimensions: {'y': 89162, 'x': 56684}
-Data type: uint8
-CRS: EPSG:32611</code></pre>
-</div>
-</div>
-<p>I then clipped the MPC land use raster to the Eaton area, clipping it to the bounding box first to save computational power and time. I then plotted the map within the bounding box next to the map of the Eaton geometry.</p>
+<p>After some basic data cleaning, I clipped the MPC land use raster to the Eaton area, clipping it to the bounding box first to save computational power and time. I then plotted the map within the bounding box next to the map of the Eaton geometry.</p>
 <div id="1dab5d42" class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Match CRSs and verify update</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>eaton_match <span class="op">=</span> eaton.to_crs(lulc.rio.crs)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> eaton_match.crs <span class="op">==</span> lulc.rio.crs</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip to Eaton bounding box and then to Eaton geometry</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> (lulc.rio.clip_box(<span class="op">*</span>eaton_match.total_bounds)</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>                 .rio.clip(eaton_match.geometry)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>                 )</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------</span></span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the first clipped raster</span></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>lulc_step1.plot(ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">"Step 1: Clip to Bounding Box"</span>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].axis(<span class="st">"off"</span>)</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the second clipped raster</span></span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>lulc_step2.plot(ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Step 2: Clip to Detailed Geometry"</span>)</span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].axis(<span class="st">"off"</span>)</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Match CRSs and verify update</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>eaton_match <span class="op">=</span> eaton.to_crs(lulc.rio.crs)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> eaton_match.crs <span class="op">==</span> lulc.rio.crs</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Clip to Eaton bounding box and then to Eaton geometry</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>lulc_clip <span class="op">=</span> (lulc.rio.clip_box(<span class="op">*</span>eaton_match.total_bounds)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>                 .rio.clip(eaton_match.geometry)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                 )</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># ------------------------------------------------------</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the first clipped raster</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>lulc_step1.plot(ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">"Step 1: Clip to Bounding Box"</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].axis(<span class="st">"off"</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the second clipped raster</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>lulc_step2.plot(ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">"Step 2: Clip to Detailed Geometry"</span>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].axis(<span class="st">"off"</span>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>The map above shows the diversity of land cover types, but doesn’t indicate what those land covers are. This can be added to the map using the MPC classes data.</p>
 <div id="1094e5e9" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the classes present in the clipped raster.</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)]</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Provide one legend entry per class using the zip function.</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>legend_entries <span class="op">=</span> []</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> color, name <span class="kw">in</span> <span class="bu">zip</span>(present[<span class="st">'color'</span>], present[<span class="st">'class_label'</span>]):</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    legend_entries.append(mpatches.Patch(color<span class="op">=</span>color, label<span class="op">=</span>name))</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>lulc_clip.plot(ax<span class="op">=</span>ax,</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>               levels<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'code'</span>]) <span class="op">+</span> [<span class="dv">12</span>],</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>               colors<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'color'</span>]),</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>               add_colorbar<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>legend_entries, loc<span class="op">=</span><span class="st">'upper left'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Land cover within the Eaton Fire perimeter (2023)'</span>)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the classes present in the clipped raster.</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>present <span class="op">=</span> labels[labels[<span class="st">'code'</span>].isin(np.unique(lulc_clip)) <span class="op">&amp;</span> (labels[<span class="st">'code'</span>] <span class="op">!=</span> <span class="dv">0</span>)]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Provide one legend entry per class using the zip function.</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>legend_entries <span class="op">=</span> []</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> color, name <span class="kw">in</span> <span class="bu">zip</span>(present[<span class="st">'color'</span>], present[<span class="st">'class_label'</span>]):</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    legend_entries.append(mpatches.Patch(color<span class="op">=</span>color, label<span class="op">=</span>name))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>lulc_clip.plot(ax<span class="op">=</span>ax,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>               levels<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'code'</span>]) <span class="op">+</span> [<span class="dv">12</span>],</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>               colors<span class="op">=</span><span class="bu">list</span>(labels[<span class="st">'color'</span>]),</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>               add_colorbar<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>ax.legend(handles<span class="op">=</span>legend_entries, loc<span class="op">=</span><span class="st">'upper left'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">'Land cover within the Eaton Fire perimeter (2023)'</span>)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>ax.axis(<span class="st">'off'</span>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Task1-FireAnalysis_files/figure-html/cell-11-output-1.png" width="782" height="426" class="figure-img"></p>
+<p><img src="Task1-FireAnalysis_files/figure-html/cell-9-output-1.png" width="782" height="426" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -425,9 +406,6 @@ CRS: EPSG:32611</code></pre>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-</section>
-<section id="data-references" class="level2">
-<h2 class="anchored" data-anchor-id="data-references">Data References</h2>
 <p>Microsoft. (n.d.). Impact Observatory 10-meter land use/land cover annual version 2 (IO-LULC Annual v2). Microsoft Planetary Computer. https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02 Palisades and Eaton Dissolved Fire Perimeters (2025), January 21, 2025, https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about Earth Resources Observation and Science (EROS) Center. (2020). Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [dataset]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6. U.S. Census Bureau, “TIGER/Line Shapefiles: States (2016).” U.S. Census Bureau, 2016. Available: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2016.html. [Accessed: Oct.&nbsp;21, 2026]</p>
 
 
