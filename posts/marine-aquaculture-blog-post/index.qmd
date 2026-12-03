@@ -12,7 +12,7 @@ draft: false
 
 
 ## Importance of Aquaculture
-Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture[^1]. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects[^2]. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county in particular, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly prevalence of aquaculture, it is important to get an understanding 
+Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture[^1]. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects[^2]. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly relevant nature of marine aquaculture, it is important to conduct research on the subject. 
 
 ## Research Question:
 The aim of this project was to assess the viability of aquaculture for certain marine species in west coast economic exclusion zones (EEZ’s) by producing maps visualizing the areas where these species can thrive. This project includes maps of the viable EEZ’s for the species that is most commonly cultivated for aquaculture. 
@@ -164,6 +164,10 @@ suitable(11, 30, 0, -70, 'oysters')
 ```
 From this visualization, we can tell that the central California coast has the most area of suitable habitat for oysters. 
 
+## Discussion 
+These visualizations help demonstrate the environmental suitability of giant kelp and oysters on the west coast, which can be used as a helpful supplement in guiding marine aquaculture decision-making. However, it does not explain or justify any of the social, political, or broader economic decisions that are also important in guiding aquaculture considerations. As mentioned above, aquaculture is a growing market for meeting global food demands, and in the US there is increased political pressure for expanding local aquaculture against foreign markets. These things should be balanced against the ecological implications of aquaculture, and an empirical analysis of which EEZ's aquaculture species are most easily harvested in is not a sufficient analysis for informed decision-making. 
+
+## References
 
 [^1]: Caitlin R. Fong, Claire M. Gonzales, Mae Rennick, Heather J. Lahr, Luke D. Gardner, Benjamin S. Halpern, Halley E. Froehlich, Conflict and alignment on aquaculture among Californian communities, Aquaculture, Volume 580, Part 1, 2024, 740230, ISSN 0044-8486,
 https://doi.org/10.1016/j.aquaculture.2023.740230.
