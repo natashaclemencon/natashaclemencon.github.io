@@ -21,10 +21,10 @@ According to Science Direct, the most prominent marine aquaculture groups in Cal
 
 # Analysis 
 To create maps of the quality of environmental conditions within each West Coast EEZ for macroalgae and shellfish, I relied on NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomaly data on annual sea surface temperature averages, the General Bathymetric Chart of the Oceans' ocean depth data, and [marineregions.org](https://www.marineregions.org/) maritime boundaries. 
-NOAA's temperature data was in the form of yearly temperature raster's which I merged to create a stacked raster of temperatures from 2008-2012. The Bathymetric ocean depth data was also a raster which I eventually stacked with an average temperature raster, and the maritime boundaries was a vector shapefile providing information on which parts of the raster were necessary to examine. 
+NOAA's temperature data was a set of yearly temperature raster's which I merged to create a stacked raster of temperatures from 2008-2012. The Bathymetric ocean depth data was also a raster which I eventually stacked with the average temperature raster, and the maritime boundaries was a vector shapefile providing information on EEZ boundaries. 
 
 ## Data Wrangling
-To begin my analysis, I imported the necessary data, and created the stacked temperature raster which I shortly after found the mean of to create one raster layer. I then updated the depth and EEZ CRS's to match the temperature raster, and cropped depth to match the extent of temperature. 
+To begin my analysis, I imported the necessary data and created a stacked temperature raster of all five years which I shortly after averaged into one raster. I then updated the depth and EEZ CRS's to match the temperature raster, and cropped depth to match the extent of temperature. 
 
 
 ```{r}
@@ -94,7 +94,7 @@ In order to look at the EEZ's with the most ideal conditions for the species of 
 
 ## Creating an Environmental Suitability Function
 In order to find the suitable environments for aquaculture species I created a function that takes ideal depth and temperature conditions as its inputs, and produces a map of how suitable each West Coast EEZ is for that species. 
-The function creates matrices for suitable depth and temperature, and uses that matrix to create a binary classification of whether or not each pixel within the depth and temperature rasters are suitable. I then stacked these reclassified rasters on top of each other to see where suitable temperature and depth areas overlap, which are the areas that are considered fully suitable for the inputted species. The EEZ boundaries are then rasterized to create a map along with the suitable areas. I found minimum and maximum temperatures and depth requirements for each species on [marineregions.org](https://www.marineregions.org/).
+The function uses matrices of depth and temperature to create a binary classification of whether or not a given pixel in both the depth and temperature rasters is suitable. I then stacked these reclassified rasters on top of each other to see where suitable temperature and depth areas overlap, which are the areas that are considered fully suitable for the inputted species. The EEZ boundaries are then rasterized to create a map along with the suitable areas. I found minimum and maximum temperatures and depth requirements for each species on [marineregions.org](https://www.marineregions.org/).
 ```{r}
 #| code-fold: true
 # Create function 
