@@ -9,19 +9,24 @@ citation:
 draft: false
 ---
 
+![Photo by South Australian Research and Development Institute via NOAA](mussel.webp)
 
+# The Relevance of Aquaculture
+Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as it provides about half of the worlds global seafood[^1]. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects[^2]. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. Due to the increasing relevance of marine aquaculture, it is important to study its trends. 
 
-## Importance of Aquaculture
-Aquaculture is currently the fastest growing sector of food production globally, and is becoming increasingly important in addressing the world’s growing food demands as about half of the worlds global seafood is provided by aquaculture[^1]. In the past, aquaculture has been stunted by regulatory complications and conflicts across multiple sectors, however a recent 2025 Executive Order has prioritized a greater ease of establishing aquaculture projects[^2]. This order calls for rescinding or suspending regulations that have burdened aquaculture industries, and as such aquaculture may be on the rise. In Santa Barbara county, NOAA has cited this as a reason they were able to get permitting for a new kelp aquaculture project.(NOAA source) Due to the increasingly relevant nature of marine aquaculture, it is important to conduct research on the subject. 
+# Research Question:
+The aim of this project was to assess the viability of aquaculture for certain marine species in west coast economic exclusion zones (EEZ’s) by producing maps visualizing the areas where these species can thrive. EEZ's are marine areas up to 200 miles from a nation's coast where the nation can claim economic and territorial rights, and therefore where they are able to conduct marine aquaculture. This project includes maps of the EEZ's that are environmentally viable for species most relevant to the west coast's current aquaculture production. I chose species relevant to California for this analysis, since California is the largest economy and aquaculture producer on the West Coast.
 
-## Research Question:
-The aim of this project was to assess the viability of aquaculture for certain marine species in west coast economic exclusion zones (EEZ’s) by producing maps visualizing the areas where these species can thrive. This project includes maps of the viable EEZ’s for the species that is most commonly cultivated for aquaculture. 
 According to Science Direct, the most prominent marine aquaculture groups in California are grouped into finfish, shellfish, and macroalgae. Shellfish is the most populous and economically beneficial, however comes with more environmental concerns than macroalgae. Macroalgae on the other hand are considered to be more ecologically beneficial, and are favored more amoung focus groups of marine aquaculture stakeholders[^1].
 
-## Analysis 
-To create maps of the quality of environmental conditions within each California EEZ for macroalgae and shellfish, I relied on NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomaly data on annual sea surface temperature averages, the General Bathymetric Chart of the Oceans' ocean depth data, and marineregions.org maritime boundaries. 
+# Analysis 
+To create maps of the quality of environmental conditions within each West Coast EEZ for macroalgae and shellfish, I relied on NOAA's 5km Daily Global Satellite Sea Surface Temperature Anomaly data on annual sea surface temperature averages, the General Bathymetric Chart of the Oceans' ocean depth data, and [marineregions.org](https://www.marineregions.org/) maritime boundaries. 
+NOAA's temperature data was in the form of yearly temperature raster's which I merged to create a stacked raster of temperatures from 2008-2012. The Bathymetric ocean depth data was also a raster which I eventually stacked with an average temperature raster, and the maritime boundaries was a vector shapefile providing information on which parts of the raster were necessary to examine. 
 
-I did some basic data wrangling to begin my analysis; I imported the data, reprojected the CRS's, stacked the temperature and depth rasters into one object, and cropped it to my area of interest. 
+## Data Wrangling
+To begin my analysis, I imported the necessary data, and created the stacked temperature raster which I shortly after found the mean of to create one raster layer. I then updated the depth and EEZ CRS's to match the temperature raster, and cropped depth to match the extent of temperature. 
+
+
 ```{r}
 #| code-fold: true
 #| output: false
@@ -87,8 +92,11 @@ tempdepth <- c(fiveyearmeancelsius, croppeddepth)
 
 In order to look at the EEZ's with the most ideal conditions for the species of interest, I first created a function that took parameters of certain environmental conditions of different sea species, including minimum depth, maxiumum depth, minimum temperature, maximum temperature, and species name. This function subsequently uses this data to plot maps of the ideal EEZ's.
 
+## Creating an Environmental Suitability Function
+In order to find the suitable environments for aquaculture species I created a function that takes ideal depth and temperature conditions as its inputs, and produces a map of how suitable each West Coast EEZ is for that species. 
+The function creates matrices for suitable depth and temperature, and uses that matrix to create a binary classification of whether or not each pixel within the depth and temperature rasters are suitable. I then stacked these reclassified rasters on top of each other to see where suitable temperature and depth areas overlap, which are the areas that are considered fully suitable for the inputted species. The EEZ boundaries are then rasterized to create a map along with the suitable areas. I found minimum and maximum temperatures and depth requirements for each species on [marineregions.org](https://www.marineregions.org/).
 ```{r}
-
+#| code-fold: true
 # Create function 
 
 suitable <- function(minsst, maxsst, mindepth, maxdepth, species_name)
@@ -136,39 +144,48 @@ map <- left_join(eezboundaries, zone, by="rgn_id")
 plot <- tm_shape(map)+
 tm_basemap("OpenStreetMap") +
     tm_polygons(
-        fill='area'
+        fill='area',
+        fill.legend = tm_legend(title = "Area (km²)")
     )+
 tm_title(paste("Suitable", species_name, "Habitats"))+
 tm_text(text='rgn', size = 0.35)+
-tm_scalebar()+
-tm_add_legend(type="polygons"
-)
+tm_scalebar(position = c("left", "bottom"))
 
 return(plot)
 }
 
 ```
 
-After creating this function, I found information on the ideal temperature and depth conditions for each species by searching on sealifebase.ca. 
 Due to the prevalence of shellfish aquaculture in California, and the interest in macroalgae farming, I chose those two species for my analysis. 
 
-# EEZ suitability of giant kelp. 
+## EEZ suitability of giant kelp
+
+To determine the West Coast suitability of giant kelp, I found its suitable temperature range to be between 0 and 20 degrees Celsius, and its suitable depth to be between 5 and 30 meters. I inputted these values into the function I created earlier to create a map of ideal EEZ's for giant kelp production. 
 ```{r}
+#| warning: false
 suitable(0, 20, -5, -30, "Giant Kelp")
 ```
-This visualization shows that the Washington coast has the most area of suitable habitat for giant kelp. 
+This visualization shows that the Washington coast has the most area of suitable habitat for giant kelp, with about 2500-3000 square-kilometers of suitable ocean. 
+
+## EEZ suitability of oysters
+ Since oysters are a major aquaculture species in California, I chose to map their ideal West Coast EEZ's next. Their suitable temperature range is between 11 and 30 degrees Celsius, and their suitable depth is between 0 and 70 meters. I inputted those values into the function to produce the map below. 
 
 ```{r}
-# Use function for oysters.
+#| warning: false
 suitable(11, 30, 0, -70, 'oysters')
 ```
-From this visualization, we can tell that the central California coast has the most area of suitable habitat for oysters. 
+From this visualization, we can tell that the central California coast has the most area of suitable habitat for oysters, with between 4000 and 5000 square-kilometers of suitable ocean. This is followed by Southern California and Washington. 
 
-## Discussion 
+# Discussion 
 These visualizations help demonstrate the environmental suitability of giant kelp and oysters on the west coast, which can be used as a helpful supplement in guiding marine aquaculture decision-making. However, it does not explain or justify any of the social, political, or broader economic decisions that are also important in guiding aquaculture considerations. As mentioned above, aquaculture is a growing market for meeting global food demands, and in the US there is increased political pressure for expanding local aquaculture against foreign markets. These things should be balanced against the ecological implications of aquaculture, and an empirical analysis of which EEZ's aquaculture species are most easily harvested in is not a sufficient analysis for informed decision-making. 
 
-## References
+# Data References
 
+- OAA Coral Reef Watch. 2019, updated daily. NOAA Coral Reef Watch Version 3.1 Daily 5km Satellite Regional Virtual Station Time Series Data for Southeast Florida, Mar. 12, 2013-Mar. 11, 2014. College Park, Maryland, USA: NOAA Coral Reef Watch. Data set accessed 2020-02-05 at https://coralreefwatch.noaa.gov/product/vs/data.php.
+- GEBCO Bathymetric Compilation Group 2026 (2026). The GEBCO_2026 Grid - a continuous terrain model for oceans and land at 15 arc-second intervals. doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa
+- Flanders Marine Institute (2026): MarineRegions.org. Available online at www.marineregions.org. Consulted on 2026-12-03.
+
+# Footnotes
 [^1]: Caitlin R. Fong, Claire M. Gonzales, Mae Rennick, Heather J. Lahr, Luke D. Gardner, Benjamin S. Halpern, Halley E. Froehlich, Conflict and alignment on aquaculture among Californian communities, Aquaculture, Volume 580, Part 1, 2024, 740230, ISSN 0044-8486,
 https://doi.org/10.1016/j.aquaculture.2023.740230.
 
